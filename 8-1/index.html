@@ -234,4 +234,15 @@ document.querySelectorAll('.poly').forEach(function(a){
   sl.oninput=function(){cancelAnimationFrame(raf);big.hidden=true;draw(+sl.value)};
   draw(0);
 });
+</script><script>(function(){
+  var V='60dfe45b54',U='../version.txt';
+  function check(){
+    fetch(U+'?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():V}).then(function(v){
+      v=v.trim();if(!v||v===V)return;
+      try{if(sessionStorage.getItem('fresh')===v)return;sessionStorage.setItem('fresh',v)}catch(e){return}
+      fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()});
+    }).catch(function(){});
+  }
+  check();addEventListener('pageshow',function(e){if(e.persisted)check()});
+})();
 </script></body></html>
